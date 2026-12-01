@@ -7,7 +7,15 @@
     "信息安全": ["cs.CR"],
     "软件工程": ["cs.SE"]
   },
-  "keywords": [],
+  "keywords": [
+  "large language model",
+  "LLM",
+  "cybersecurity",
+  "network security",
+  "prompt injection",
+  "jailbreak",
+  "vulnerability detection"
+],
   "lookback_days": 7,
   "max_results": 100,
   "retention_days": 90,
