@@ -35,6 +35,18 @@ def load_config(path):
         for k in config["keywords"]
     ):
         raise ValueError("keywords must be a list of non-empty phrases without quotes or backslashes")
+    rules = config.get("topic_keyword_groups", {})
+    if not isinstance(rules, dict) or set(rules) - set(config["topics"]):
+        raise ValueError("topic_keyword_groups must reference configured topics")
+    for groups in rules.values():
+        if not isinstance(groups, list) or not groups:
+            raise ValueError("Topic keyword rules need at least one group")
+        for group in groups:
+            if not isinstance(group, list) or not group or any(
+                not isinstance(word, str) or not word.strip() or '"' in word or chr(92) in word
+                for word in group
+            ):
+                raise ValueError("Each keyword group needs non-empty, unquoted phrases")
     return config
 
 
@@ -48,6 +60,50 @@ def build_query(config, now):
     start = now - timedelta(days=config["lookback_days"])
     parts.append(f"submittedDate:[{start:%Y%m%d%H%M} TO {now:%Y%m%d%H%M}]")
     return " AND ".join(parts)
+
+
+def keyword_clause(words):
+    return "(" + " OR ".join(f'(ti:"{word}" OR abs:"{word}")' for word in words) + ")"
+
+
+def build_topic_query(config, topic, now):
+    scoped = dict(config, topics={topic: config["topics"][topic]})
+    parts = [build_query(scoped, now)]
+    for group in config.get("topic_keyword_groups", {}).get(topic, []):
+        parts.append(keyword_clause(group))
+    return " AND ".join(parts)
+
+
+def contains_phrase(text, phrase):
+    # Normalize hyphenation/whitespace; word boundaries avoid LLM matching unrelated words.
+    normalized_text = re.sub(r"[\W_]+", " ", text.casefold(), flags=re.UNICODE)
+    normalized_phrase = re.sub(r"[\W_]+", " ", phrase.casefold(), flags=re.UNICODE).strip()
+    return bool(normalized_phrase) and " " + normalized_phrase + " " in " " + normalized_text + " "
+
+
+def matches_topic(paper, config, topic):
+    if not set(paper["categories"]) & set(config["topics"][topic]):
+        return False
+    text = paper["title"] + " " + paper["summary"]
+    return all(any(contains_phrase(text, word) for word in group)
+               for group in config.get("topic_keyword_groups", {}).get(topic, []))
+
+
+def collect_topics(config, now):
+    fresh_by_id = {}
+    stats = {}
+    for index, topic in enumerate(config["topics"]):
+        if index:
+            time.sleep(3.2)
+        fetched, total = parse_feed(fetch_feed(build_topic_query(config, topic, now), config["max_results"]))
+        matching = [p for p in fetched if matches_topic(p, config, topic)]
+        stats[topic] = {"total": total, "fetched": len(fetched), "matched": len(matching)}
+        for paper in matching:
+            previous = fresh_by_id.get(paper["id"])
+            if previous is None or paper["updated"] >= previous["updated"]:
+                fresh_by_id[paper["id"]] = paper
+        print(f"{topic}: API matches={total}, fetched={len(fetched)}, classified={len(matching)}", flush=True)
+    return list(fresh_by_id.values()), stats
 
 
 def fetch_feed(query, max_results):
@@ -116,16 +172,27 @@ def md(text):
     return re.sub(r"([\\`*_{}\[\]()#+.!|>~-])", r"\\\1", text).replace("<", "&lt;").replace(">", "&gt;")
 
 
-def render(papers, config, now, fresh_count, total):
+def render(papers, config, now, fresh_count, total, query_stats=None):
     lines = ["# 计算机论文速递", "",
              f"更新时间：{now:%Y-%m-%d %H:%M} UTC（北京时间 {(now + timedelta(hours=8)):%Y-%m-%d %H:%M}）", "",
              f"本次读取 {fresh_count} 篇；当前保存 {len(papers)} 篇。按首次提交时间倒序。", "",
              "来源：arXiv。包含预印本；收录不代表已通过同行评审。摘要为原文，未自动翻译。", ""]
-    if total > config["max_results"]:
+    if query_stats is None and total > config["max_results"]:
         lines += [f"> 本次检索匹配 {total} 篇，仅读取最新 {config['max_results']} 篇，可能遗漏其他结果。可缩小方向、添加关键词或提高 max_results。", ""]
     for topic, categories in config["topics"].items():
-        selected = [p for p in papers if set(p["categories"]) & set(categories)]
+        selected = [p for p in papers if matches_topic(p, config, topic)]
         lines += ["## " + md(topic), "", f"已保存 {len(selected)} 篇，展示最新 {config['display_per_topic']} 篇。", ""]
+        groups = config.get("topic_keyword_groups", {}).get(topic, [])
+        if groups:
+            lines += ["筛选规则：标题或摘要须命中每一组中的至少一个关键词（组内 OR，组间 AND）。", ""]
+            for index, group in enumerate(groups, 1):
+                lines += [f"- 第 {index} 组：" + md(" / ".join(group))]
+            lines += [""]
+        if query_stats is not None:
+            stat = query_stats[topic]
+            lines += [f"本次该主题检索匹配 {stat['total']} 篇，读取 {stat['fetched']} 篇，关键词复核通过 {stat['matched']} 篇。", ""]
+            if stat["total"] > config["max_results"]:
+                lines += [f"> 本主题仅读取最新 {config['max_results']} 篇，可能遗漏其他结果。", ""]
         for paper in selected[:config["display_per_topic"]]:
             authors = ", ".join(paper["authors"][:6])
             if len(paper["authors"]) > 6:
@@ -146,11 +213,13 @@ def main():
     args = parser.parse_args()
     config = load_config(args.config)
     now = datetime.now(timezone.utc)
-    fresh, total = parse_feed(fetch_feed(build_query(config, now), config["max_results"]))
+    fresh, query_stats = collect_topics(config, now)
+    total = sum(stat["total"] for stat in query_stats.values())
     data_path = args.output_dir / "papers.json"
     old = json.loads(data_path.read_text(encoding="utf-8")) if data_path.exists() else []
     papers = merge_papers(old, fresh, config, now)
-    document = render(papers, config, now, len(fresh), total)
+    papers = [p for p in papers if any(matches_topic(p, config, topic) for topic in config["topics"])]
+    document = render(papers, config, now, len(fresh), total, query_stats)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     data_path.write_text(json.dumps(papers, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (args.output_dir / "latest.md").write_text(document, encoding="utf-8")
