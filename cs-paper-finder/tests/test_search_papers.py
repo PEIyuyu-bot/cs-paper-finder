@@ -1,5 +1,6 @@
 import importlib.util
 import unittest
+from unittest.mock import patch
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -20,6 +21,8 @@ FEED = '''<feed xmlns="http://www.w3.org/2005/Atom"
 class SearchTests(unittest.TestCase):
     def setUp(self):
         self.config = search.load_config(ROOT / "config.json")
+        self.config["topics"] = {"AI": ["cs.AI"], "NLP": ["cs.CL"]}
+        self.config["topic_keyword_groups"] = {}
         self.now = datetime(2026, 12, 1, tzinfo=timezone.utc)
 
     def test_atom_and_version_deduplication(self):
@@ -54,6 +57,58 @@ class SearchTests(unittest.TestCase):
         safe = search.md('<script>alert(1)</script> [click](bad)')
         self.assertNotIn("<script>", safe)
         self.assertIn(r"\[click\]", safe)
+
+
+class TopicTests(unittest.TestCase):
+    def setUp(self):
+        self.config = search.load_config(ROOT / "config.json")
+        self.now = datetime(2026, 12, 1, tzinfo=timezone.utc)
+        self.paper = search.parse_feed(FEED)[0][0]
+
+    def test_intersection_requires_both_groups(self):
+        topic = "大模型与网络安全"
+        paper = dict(self.paper, title="LLMs for network security", summary="")
+        self.assertTrue(search.matches_topic(paper, self.config, topic))
+        self.assertFalse(search.matches_topic(dict(paper, title="LLM reasoning"), self.config, topic))
+        self.assertFalse(search.matches_topic(dict(paper, title="network security"), self.config, topic))
+        self.assertFalse(search.matches_topic(dict(paper, categories=["cs.DB"]), self.config, topic))
+
+    def test_phrase_boundaries_and_hyphens(self):
+        self.assertTrue(search.contains_phrase("Continual-learning methods", "continual learning"))
+        self.assertTrue(search.contains_phrase("An LLM for analysis", "LLM"))
+        self.assertFalse(search.contains_phrase("shellmapping", "LLM"))
+        self.assertFalse(search.contains_phrase("decoding methods", "code"))
+
+    def test_six_topics_and_specialized_classification(self):
+        self.assertEqual(list(self.config["topics"]), ["人工智能与机器学习", "大模型与网络安全", "持续学习", "强化学习", "深度学习", "代码安全与漏洞检测"])
+        cases = [("持续学习", "Continual learning without catastrophic forgetting"),
+                 ("强化学习", "Reinforcement learning for robot control"),
+                 ("深度学习", "Deep neural networks for prediction"),
+                 ("代码安全与漏洞检测", "Source code vulnerability detection")]
+        for topic, title in cases:
+            with self.subTest(topic=topic):
+                self.assertTrue(search.matches_topic(dict(self.paper, title=title), self.config, topic))
+        self.assertFalse(search.matches_topic(dict(self.paper, title="Fast code generation"), self.config, "代码安全与漏洞检测"))
+
+    def test_topic_query_has_and_groups_and_scoped_categories(self):
+        topic = "大模型与网络安全"
+        query = search.build_topic_query(self.config, topic, self.now)
+        groups = self.config["topic_keyword_groups"][topic]
+        self.assertIn(" AND " + search.keyword_clause(groups[0]) + " AND " + search.keyword_clause(groups[1]), query)
+        self.assertNotIn("cat:cs.CV", query)
+        continual = search.build_topic_query(self.config, "持续学习", self.now)
+        self.assertIn('ti:"continual learning"', continual)
+        self.assertNotIn('ti:"network security"', continual)
+
+    def test_independent_queries_deduplicate_shared_papers(self):
+        config = dict(self.config, topics={"A": ["cs.AI"], "B": ["cs.CL"]}, topic_keyword_groups={})
+        with patch.object(search, "fetch_feed", return_value=FEED) as fetch, patch.object(search.time, "sleep"):
+            papers, stats = search.collect_topics(config, self.now)
+        self.assertEqual(fetch.call_count, 2)
+        self.assertEqual(len(papers), 1)
+        self.assertEqual(set(stats), {"A", "B"})
+        result = search.render(papers, config, self.now, 1, 246, stats)
+        self.assertIn("本主题仅读取最新", result)
 
 
 if __name__ == "__main__":
