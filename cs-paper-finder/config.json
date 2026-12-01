@@ -1,0 +1,16 @@
+{
+  "topics": {
+    "人工智能与机器学习": ["cs.AI", "cs.LG"],
+    "自然语言处理": ["cs.CL"],
+    "计算机视觉": ["cs.CV"],
+    "系统与网络": ["cs.DC", "cs.OS", "cs.NI"],
+    "信息安全": ["cs.CR"],
+    "软件工程": ["cs.SE"]
+  },
+  "keywords": [],
+  "lookback_days": 7,
+  "max_results": 100,
+  "retention_days": 90,
+  "max_saved_papers": 2000,
+  "display_per_topic": 20
+}
