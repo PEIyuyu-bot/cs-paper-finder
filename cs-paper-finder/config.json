@@ -1,24 +1,144 @@
 {
   "topics": {
-    "人工智能与机器学习": ["cs.AI", "cs.LG"],
-    "自然语言处理": ["cs.CL"],
-    "计算机视觉": ["cs.CV"],
-    "系统与网络": ["cs.DC", "cs.OS", "cs.NI"],
-    "信息安全": ["cs.CR"],
-    "软件工程": ["cs.SE"]
+    "人工智能与机器学习": [
+      "cs.AI",
+      "cs.LG"
+    ],
+    "大模型与网络安全": [
+      "cs.AI",
+      "cs.LG",
+      "cs.CL",
+      "cs.CR",
+      "cs.NI",
+      "cs.SE"
+    ],
+    "持续学习": [
+      "cs.LG",
+      "cs.AI",
+      "cs.CV",
+      "cs.CL",
+      "cs.RO"
+    ],
+    "强化学习": [
+      "cs.LG",
+      "cs.AI",
+      "cs.RO",
+      "cs.MA"
+    ],
+    "深度学习": [
+      "cs.LG",
+      "cs.AI",
+      "cs.CV",
+      "cs.CL",
+      "cs.NE"
+    ],
+    "代码安全与漏洞检测": [
+      "cs.CR",
+      "cs.SE",
+      "cs.AI",
+      "cs.LG",
+      "cs.CL"
+    ]
   },
-  "keywords": [
-  "large language model",
-  "LLM",
-  "cybersecurity",
-  "network security",
-  "prompt injection",
-  "jailbreak",
-  "vulnerability detection"
-],
+  "keywords": [],
   "lookback_days": 7,
   "max_results": 100,
   "retention_days": 90,
   "max_saved_papers": 2000,
-  "display_per_topic": 20
+  "display_per_topic": 20,
+  "topic_keyword_groups": {
+    "大模型与网络安全": [
+      [
+        "large language model",
+        "large language models",
+        "LLM",
+        "LLMs",
+        "foundation model",
+        "foundation models"
+      ],
+      [
+        "cybersecurity",
+        "cyber security",
+        "network security",
+        "security",
+        "secure",
+        "vulnerability",
+        "vulnerabilities",
+        "prompt injection",
+        "jailbreak",
+        "jailbreaking",
+        "backdoor",
+        "malware",
+        "phishing",
+        "penetration testing",
+        "intrusion detection",
+        "data poisoning",
+        "adversarial attack"
+      ]
+    ],
+    "持续学习": [
+      [
+        "continual learning",
+        "continuous learning",
+        "lifelong learning",
+        "incremental learning",
+        "catastrophic forgetting",
+        "class incremental",
+        "task incremental"
+      ]
+    ],
+    "强化学习": [
+      [
+        "reinforcement learning",
+        "RLHF",
+        "RLVR",
+        "reward learning",
+        "policy optimization",
+        "actor critic",
+        "Q learning",
+        "Q-learning"
+      ]
+    ],
+    "深度学习": [
+      [
+        "deep learning",
+        "deep neural network",
+        "deep neural networks",
+        "convolutional neural network",
+        "convolutional neural networks",
+        "transformer",
+        "transformers",
+        "diffusion model",
+        "diffusion models"
+      ]
+    ],
+    "代码安全与漏洞检测": [
+      [
+        "code",
+        "source code",
+        "software",
+        "program",
+        "programs",
+        "programming",
+        "binary",
+        "binaries",
+        "smart contract",
+        "smart contracts"
+      ],
+      [
+        "security",
+        "secure",
+        "vulnerability",
+        "vulnerabilities",
+        "vulnerable",
+        "static analysis",
+        "fuzzing",
+        "fuzzer",
+        "buffer overflow",
+        "code injection",
+        "exploit",
+        "exploits"
+      ]
+    ]
+  }
 }
