@@ -1,8 +1,8 @@
 # 计算机论文速递
 
-更新时间：2026-12-05 23:59 UTC（北京时间 2026-12-06 07:59）
+更新时间：2026-12-07 00:01 UTC（北京时间 2026-12-07 08:01）
 
-本次读取 362 篇；当前保存 1205 篇。按首次提交时间倒序。
+本次读取 350 篇；当前保存 1205 篇。按首次提交时间倒序。
 
 来源：arXiv。包含预印本；收录不代表已通过同行评审。摘要为原文，未自动翻译。
 
@@ -10,7 +10,7 @@
 
 已保存 938 篇，展示最新 20 篇。
 
-本次该主题检索匹配 2054 篇，读取 100 篇，关键词复核通过 100 篇。
+本次该主题检索匹配 1796 篇，读取 100 篇，关键词复核通过 100 篇。
 
 > 本主题仅读取最新 100 篇，可能遗漏其他结果。
 
@@ -183,7 +183,7 @@ Visual policies often process entire camera frames at every step, despite only s
 - 第 1 组：large language model / large language models / LLM / LLMs / foundation model / foundation models
 - 第 2 组：cybersecurity / cyber security / network security / security / secure / vulnerability / vulnerabilities / prompt injection / jailbreak / jailbreaking / backdoor / malware / phishing / penetration testing / intrusion detection / data poisoning / adversarial attack
 
-本次该主题检索匹配 53 篇，读取 53 篇，关键词复核通过 46 篇。
+本次该主题检索匹配 48 篇，读取 48 篇，关键词复核通过 41 篇。
 
 ### [StageGate\-RSI: Stage\-Decoupled Attribution and Statistically Gated Recursive Self\-Improvement for Agentic Vulnerability Discovery](https://arxiv.org/abs/2612.06134)
 
@@ -353,7 +353,7 @@ Article 6\(11\) of the European Union's Digital Markets Act \(DMA\) requires des
 
 - 第 1 组：continual learning / continuous learning / lifelong learning / incremental learning / catastrophic forgetting / class incremental / task incremental
 
-本次该主题检索匹配 40 篇，读取 40 篇，关键词复核通过 40 篇。
+本次该主题检索匹配 35 篇，读取 35 篇，关键词复核通过 35 篇。
 
 ### [Spiked\-Wishart Predictive QDA with Empirical\-Bayes Prototype Projection for Exemplar\-Free Class\-Incremental Learning](https://arxiv.org/abs/2612.05668)
 
@@ -523,7 +523,7 @@ We aim to enable humanoid robot locomotion policies trained in simulation to gen
 
 - 第 1 组：reinforcement learning / RLHF / RLVR / reward learning / policy optimization / actor critic / Q learning / Q\-learning
 
-本次该主题检索匹配 220 篇，读取 100 篇，关键词复核通过 99 篇。
+本次该主题检索匹配 191 篇，读取 100 篇，关键词复核通过 99 篇。
 
 > 本主题仅读取最新 100 篇，可能遗漏其他结果。
 
@@ -695,7 +695,7 @@ Reinforcement learning \(RL\) enables GUI agents to learn to complete multi\-ste
 
 - 第 1 组：deep learning / deep neural network / deep neural networks / convolutional neural network / convolutional neural networks / transformer / transformers / diffusion model / diffusion models
 
-本次该主题检索匹配 494 篇，读取 100 篇，关键词复核通过 76 篇。
+本次该主题检索匹配 438 篇，读取 100 篇，关键词复核通过 76 篇。
 
 > 本主题仅读取最新 100 篇，可能遗漏其他结果。
 
@@ -868,7 +868,7 @@ Increasing the learning rate \(LR\) tends to improve generalisation and robustne
 - 第 1 组：code / source code / software / program / programs / programming / binary / binaries / smart contract / smart contracts
 - 第 2 组：security / secure / vulnerability / vulnerabilities / vulnerable / static analysis / fuzzing / fuzzer / buffer overflow / code injection / exploit / exploits
 
-本次该主题检索匹配 62 篇，读取 62 篇，关键词复核通过 50 篇。
+本次该主题检索匹配 55 篇，读取 55 篇，关键词复核通过 47 篇。
 
 ### [StageGate\-RSI: Stage\-Decoupled Attribution and Statistically Gated Recursive Self\-Improvement for Agentic Vulnerability Discovery](https://arxiv.org/abs/2612.06134)
 
