@@ -1,8 +1,8 @@
 # 计算机论文速递
 
-更新时间：2026-12-12 12:21 UTC（北京时间 2026-12-12 20:21）
+更新时间：2026-12-13 10:04 UTC（北京时间 2026-12-13 18:04）
 
-本次读取 374 篇；当前保存 2000 篇。按首次提交时间倒序。
+本次读取 361 篇；当前保存 2000 篇。按首次提交时间倒序。
 
 来源：arXiv。包含预印本；收录不代表已通过同行评审。摘要为原文，未自动翻译。
 
@@ -10,7 +10,7 @@
 
 已保存 1581 篇，展示最新 20 篇。
 
-本次该主题检索匹配 1933 篇，读取 100 篇，关键词复核通过 100 篇。
+本次该主题检索匹配 1734 篇，读取 100 篇，关键词复核通过 100 篇。
 
 > 本主题仅读取最新 100 篇，可能遗漏其他结果。
 
@@ -183,7 +183,7 @@ In GPU\-rich language\-model pretraining, large concurrent batches can improve h
 - 第 1 组：large language model / large language models / LLM / LLMs / foundation model / foundation models
 - 第 2 组：cybersecurity / cyber security / network security / security / secure / vulnerability / vulnerabilities / prompt injection / jailbreak / jailbreaking / backdoor / malware / phishing / penetration testing / intrusion detection / data poisoning / adversarial attack
 
-本次该主题检索匹配 63 篇，读取 63 篇，关键词复核通过 59 篇。
+本次该主题检索匹配 58 篇，读取 58 篇，关键词复核通过 54 篇。
 
 ### [Towards a Zero\-Trust Communication Plane for Networked LLM Agent Systems](https://arxiv.org/abs/2612.17184)
 
@@ -523,7 +523,7 @@ AI assistants often produce on\-topic responses packed with content outside a us
 
 - 第 1 组：reinforcement learning / RLHF / RLVR / reward learning / policy optimization / actor critic / Q learning / Q\-learning
 
-本次该主题检索匹配 184 篇，读取 100 篇，关键词复核通过 97 篇。
+本次该主题检索匹配 158 篇，读取 100 篇，关键词复核通过 97 篇。
 
 > 本主题仅读取最新 100 篇，可能遗漏其他结果。
 
@@ -695,7 +695,7 @@ Reinforcement Learning \(RL\) has significantly advanced the capabilities of Lar
 
 - 第 1 组：deep learning / deep neural network / deep neural networks / convolutional neural network / convolutional neural networks / transformer / transformers / diffusion model / diffusion models
 
-本次该主题检索匹配 446 篇，读取 100 篇，关键词复核通过 81 篇。
+本次该主题检索匹配 402 篇，读取 100 篇，关键词复核通过 81 篇。
 
 > 本主题仅读取最新 100 篇，可能遗漏其他结果。
 
@@ -868,7 +868,7 @@ Monitoring video may lose consecutive frames, while the positions of the observe
 - 第 1 组：code / source code / software / program / programs / programming / binary / binaries / smart contract / smart contracts
 - 第 2 组：security / secure / vulnerability / vulnerabilities / vulnerable / static analysis / fuzzing / fuzzer / buffer overflow / code injection / exploit / exploits
 
-本次该主题检索匹配 75 篇，读取 75 篇，关键词复核通过 64 篇。
+本次该主题检索匹配 64 篇，读取 64 篇，关键词复核通过 54 篇。
 
 ### [Weight Space Misfolding](https://arxiv.org/abs/2612.17230)
 
